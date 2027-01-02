@@ -408,7 +408,13 @@ jbig2_image_compose(Jbig2Ctx *ctx, Jbig2Image *dst, Jbig2Image *src, int64_t x, 
         y = 0;
     }
 
+    /* Now we know that x and y are both in [0, UINT32_MAX-1] */
+
     /* clip right/bottom */
+    if (w > UINT32_MAX - (uint32_t)x)
+        w = UINT32_MAX - (uint32_t)x;
+    if (h > UINT32_MAX - (uint32_t)y)
+        h = UINT32_MAX - (uint32_t)y;
     if ((uint32_t)x + w > dst->width)
         w = dst->width - ((uint32_t) x);
     if ((uint32_t)y + h > dst->height)
